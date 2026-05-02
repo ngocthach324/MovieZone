@@ -1,0 +1,20 @@
+# Thư mục build
+build/
+target/
+bin/
+out/
+
+# File cấu hình IDE
+.settings/
+.project
+.classpath
+.nb-gradle/
+nbproject/private/
+nosync/
+
+# File hệ thống
+Thumbs.db
+.DS_Store
+
+# Log files
+*.log

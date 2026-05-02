@@ -1,0 +1,599 @@
+/* ===================================
+   MovieZone - Authentication Pages
+   Cinematic Dark Theme with Gold Accents
+   =================================== */
+
+:root {
+    --primary-black: #0b0b0b;
+    --secondary-black: #1a1a1a;
+    --tertiary-black: #2d2d2d;
+    --dark-gray: #404040;
+    --medium-gray: #555555;
+    --light-gray: #b0b0b0;
+    --accent-gold: #f5c518;
+    --gold-glow: #ffd700;
+    --text-primary: #ffffff;
+    --text-secondary: #e0e0e0;
+    --border-color: #2a2a2a;
+
+    /* Missing variables used in the file */
+    --primary-color: #000000;
+    --text-light: #b0b0b0;
+    --text-color: #ffffff;
+
+    --shadow-sm: 0 4px 15px rgba(245, 197, 24, 0.1);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 15px 50px rgba(0, 0, 0, 0.8);
+    --glow-gold: 0 0 20px rgba(245, 197, 24, 0.4);
+    --glow-gold-strong: 0 0 40px rgba(245, 197, 24, 0.6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0b0b0b 0%, #1a1a1a 50%, #0f0f0f 100%);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(245, 197, 24, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(245, 197, 24, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ===== CONTAINER ===== */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+}
+
+/* ===== CARD STYLING ===== */
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: rgba(26, 26, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(245, 197, 24, 0.15);
+    border-radius: 16px;
+    padding: 3rem;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(245, 197, 24, 0.1) 0%, transparent 70%);
+    animation: float 6s ease-in-out infinite;
+}
+
+.auth-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg,
+            rgba(245, 197, 24, 0.05) 0%,
+            rgba(245, 197, 24, 0.02) 50%,
+            transparent 100%);
+    pointer-events: none;
+}
+
+.auth-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== HEADER ===== */
+.auth-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.auth-logo {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.auth-card h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-shadow: 0 0 20px rgba(245, 197, 24, 0.3);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.auth-subtitle {
+    color: var(--light-gray);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== FORM STYLING ===== */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="tel"],
+.form-group textarea,
+.form-group select {
+    background: rgba(45, 45, 45, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--medium-gray);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    background: rgba(61, 61, 61, 0.7);
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 20px rgba(245, 197, 24, 0.2);
+}
+
+/* ===== CHECKBOX & RADIO ===== */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--accent-gold);
+    margin-right: 0.5rem;
+}
+
+.forgot-password {
+    text-decoration: none;
+    color: var(--accent-gold);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.forgot-password:hover {
+    text-decoration: none;
+    text-shadow: var(--glow-gold);
+}
+
+/* ===== BUTTONS ===== */
+.auth-form button,
+.btn-submit {
+    background: var(--accent-gold);
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    padding: 0.9rem;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: none;
+}
+
+.auth-form button:hover,
+.btn-submit:hover {
+    background: #ffdb4d;
+    box-shadow: 0 5px 20px rgba(245, 197, 24, 0.4);
+    transform: translateY(-2px);
+}
+
+.auth-form button:active,
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* ===== AUTH LINKS ===== */
+.auth-links {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.auth-links p {
+    color: var(--light-gray);
+    font-size: 0.9rem;
+}
+
+.auth-links a {
+    color: var(--accent-gold);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.auth-links a:hover {
+    text-shadow: var(--glow-gold);
+    letter-spacing: 0.05em;
+}
+
+/* ===== DIVIDER ===== */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    color: var(--medium-gray);
+    font-size: 0.9rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg,
+            var(--border-color) 0%,
+            transparent 50%,
+            var(--border-color) 100%);
+}
+
+/* ===== SOCIAL LOGIN ===== */
+.social-login {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-btn {
+    flex: 1;
+    background: rgba(61, 61, 61, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.9rem;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    background: rgba(77, 77, 77, 0.7);
+    border-color: var(--accent-gold);
+    box-shadow: var(--glow-gold);
+}
+
+/* ===== ERROR/SUCCESS MESSAGES ===== */
+.alert {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    border-left: 4px solid;
+}
+
+.alert-error {
+    background: rgba(255, 77, 77, 0.1);
+    color: #ff6b6b;
+    border-left-color: #ff6b6b;
+}
+
+.alert-success {
+    background: rgba(76, 175, 80, 0.1);
+    color: #4caf50;
+    border-left-color: #4caf50;
+}
+
+.alert-warning {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--accent-gold);
+    border-left-color: var(--accent-gold);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+/* ===== LOADING STATE ===== */
+.loading {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(245, 197, 24, 0.3);
+    border-top-color: var(--accent-gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .auth-card {
+        padding: 2rem;
+        max-width: 100%;
+    }
+
+    .auth-card h2 {
+        font-size: 1.8rem;
+    }
+
+    .form-group {
+        gap: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 0.8rem 1rem;
+        font-size: 16px;
+        /* Prevents zoom on iOS */
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 1rem;
+    }
+
+    .auth-card {
+        padding: 1.5rem;
+    }
+
+    .auth-card h2 {
+        font-size: 1.5rem;
+    }
+
+    .social-login {
+        flex-direction: column;
+    }
+}
+
+
+
+.remember-me a {
+    color: var(--accent-gold);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.remember-me a:hover {
+    color: #ffed4e;
+}
+
+.forgot-password:hover {
+    color: #ffed4e;
+    text-shadow: var(--glow-gold);
+}
+
+/* Submit Button */
+.btn-submit {
+    width: 100%;
+    padding: 0.95rem;
+    background-color: var(--accent-gold);
+    color: var(--primary-color);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.btn-submit:hover {
+    background-color: #ffdb4d;
+    box-shadow: 0 5px 20px rgba(245, 197, 24, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Auth Footer */
+.auth-footer {
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+}
+
+.auth-footer p {
+    color: var(--text-light);
+    margin: 0;
+}
+
+.auth-footer a {
+    color: var(--accent-gold);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.auth-footer a:hover {
+    color: #ffed4e;
+}
+
+/* Demo Section */
+.demo-section {
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: rgba(255, 215, 0, 0.05);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.demo-title {
+    color: var(--accent-gold);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.demo-accounts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.demo-account {
+    background-color: rgba(255, 215, 0, 0.02);
+    padding: 0.75rem;
+    border-radius: 4px;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.demo-account strong {
+    color: var(--text-color);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .auth-card h2 {
+        font-size: 1.5rem;
+    }
+
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .auth-container {
+        min-height: auto;
+        padding: 1rem;
+    }
+}
+
+/* ===== INTERACTION FIXES ===== */
+/* Remove persistent focus outline */
+a:focus,
+button:focus,
+input:focus,
+.btn-submit:focus,
+.social-btn:focus {
+    outline: none !important;
+}
+
+/* Prevent hover styles from sticking on focus or touch devices */
+.btn-submit:focus:not(:hover),
+.social-btn:focus:not(:hover),
+.auth-form button:focus:not(:hover) {
+    transform: translateY(0) !important;
+}
+
+/* Restore normal shadow for main buttons instead of removing it */
+.btn-submit:focus:not(:hover),
+.auth-form button:focus:not(:hover) {
+    box-shadow: var(--shadow-md) !important;
+}
+
+.social-btn:focus:not(:hover) {
+    box-shadow: none !important;
+    background: rgba(61, 61, 61, 0.5) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Subtle click feedback without permanent active state */
+a:active,
+button:active,
+.btn-submit:active,
+.social-btn:active,
+.auth-form button:active {
+    transform: scale(0.97) translateY(0) !important;
+    box-shadow: none !important;
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out !important;
+}
